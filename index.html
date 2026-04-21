@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRFS Trading · organic enzymes</title>
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #ffffff; color: #111827; line-height: 1.5; scroll-behavior: smooth; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* header */
+        .header { width: 100%; background: white; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(4px); background: rgba(255,255,255,0.96); }
+        .header-content { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; max-width: 1200px; margin: 0 auto; }
+        .logo-section { display: flex; align-items: center; gap: 10px; }
+        .header-logo-img { height: 100px; width: auto; object-fit: contain; }
+        .logo-text { font-size: 22px; font-weight: 800; color: #DC143C; letter-spacing: -0.5px; }
+        .logo-sub { font-size: 10px; color: #059669; font-weight: 600; }
+        .nav-menu { display: flex; gap: 28px; align-items: center; }
+        .nav-item { font-size: 15px; font-weight: 500; color: #1f2937; cursor: pointer; text-decoration: none; transition: all 0.2s; padding-bottom: 4px; border-bottom: 2px solid transparent; }
+        .nav-item:hover { color: #059669; border-bottom-color: #059669; }
+        .nav-item.active { color: #059669; border-bottom-color: #059669; }
+        .mobile-menu { display: none; background: none; border: none; cursor: pointer; }
+        .mobile-menu i { font-size: 28px; color: #1f2937; }
+
+        /* Mobile menu overlay */
+        .mobile-nav { display: none; position: fixed; top: 65px; left: 0; width: 100%; background: white; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); z-index: 99; flex-direction: column; gap: 16px; }
+        .mobile-nav .nav-item { font-size: 18px; padding: 10px 0; border-bottom: 1px solid #e5e7eb; }
+        .mobile-nav .nav-item:hover { border-bottom-color: #059669; }
+        .mobile-nav.active { display: flex; }
+
+        /* hero */
+        .hero { padding: 60px 0; background: linear-gradient(145deg, #059669, #047857); }
+        .hero-content { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+        .hero-text { flex: 1; min-width: 280px; }
+        .hero-title { font-size: 48px; font-weight: 800; line-height: 1.2; color: white; margin-bottom: 20px; }
+        .hero-subtitle { font-size: 18px; color: rgba(255,255,255,0.9); margin-bottom: 28px; }
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-primary { background: white; color: #047857; font-weight: 600; padding: 12px 28px; border-radius: 40px; border: none; cursor: pointer; text-decoration: none; transition: 0.2s; display: inline-block; text-align: center; }
+        .btn-primary:hover { background: #f0fdf4; transform: scale(1.02); }
+        .btn-secondary { background: transparent; border: 2px solid white; color: white; font-weight: 600; padding: 12px 28px; border-radius: 40px; cursor: pointer; text-decoration: none; transition: 0.2s; display: inline-block; text-align: center; }
+        .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+        .hero-image { flex: 1; min-width: 280px; display: flex; justify-content: center; }
+        .hero-image img { max-width: 100%; height: auto; border-radius: 30px; box-shadow: 0 30px 40px -20px rgba(0,0,0,0.3); background: #2b8c5e; }
+
+        /* section headers */
+        .section-header { text-align: center; margin-bottom: 40px; }
+        .section-title { font-size: 36px; font-weight: 700; color: #111827; margin-bottom: 12px; }
+        .section-subtitle { font-size: 16px; color: #6b7280; }
+
+        /* products carousel */
+        .products { padding: 60px 0; background: white; }
+        .swiper { padding: 12px 8px 50px 8px; overflow: hidden; }
+        .swiper-slide { height: auto; display: flex; }
+        .product-card { background: white; border-radius: 20px; padding: 20px 16px 25px; border: 1px solid #e5e7eb; transition: all 0.25s; display: flex; flex-direction: column; box-shadow: 0 8px 18px rgba(0,0,0,0.02); width: 100%; cursor: pointer; }
+        .product-card:hover { box-shadow: 0 20px 30px -10px rgba(4,120,87,0.15); border-color: #a7f3d0; }
+        .product-image { width: 100%; display: flex; justify-content: center; margin-bottom: 15px; }
+        .product-image img { width: 90px; height: auto; max-height: 140px; object-fit: contain; border-radius: 12px; }
+        .product-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #111827; text-align: center; }
+        .product-description { font-size: 13px; color: #6b7280; margin-bottom: 15px; text-align: center; }
+        .product-link { font-weight: 600; color: #047857; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0 auto; font-size: 14px; }
+        .carousel-nav { display: flex; justify-content: center; gap: 20px; margin-top: 20px; }
+        .swiper-button-prev-custom, .swiper-button-next-custom { width: 44px; height: 44px; border-radius: 50%; background: white; border: 1px solid #d1d5db; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .swiper-button-prev-custom i, .swiper-button-next-custom i { font-size: 24px; color: #047857; }
+        .swiper-button-prev-custom:hover, .swiper-button-next-custom:hover { background: #047857; border-color: #047857; }
+        .swiper-button-prev-custom:hover i, .swiper-button-next-custom:hover i { color: white; }
+
+        /* accreditation */
+        .accreditation { padding: 60px 0; background: #ffffff; text-align: center; }
+        .accreditation-logos { display: flex; justify-content: center; align-items: center; gap: 40px; margin-bottom: 40px; flex-wrap: wrap; }
+        .logo-box img { height: 80px; width: auto; }
+        .accreditation-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .accreditation-card { background: #f3f4f6; padding: 30px 20px; min-height: 180px; display: flex; flex-direction: column; justify-content: center; border-radius: 16px; }
+        .accreditation-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 12px; color: #111827; }
+        .accreditation-card p { font-size: 11px; color: #4b5563; line-height: 1.5; text-transform: uppercase; }
+
+        /* Vision & Mission */
+        .vision-mission-section { padding: 60px 0; background: #ffffff; }
+        .vm-grid { display: flex; flex-wrap: wrap; gap: 30px; align-items: stretch; }
+        .vm-left { flex: 1; min-width: 280px; background: #f9fafb; padding: 32px 28px; border-radius: 24px; border: 1px solid #eef2f6; }
+        .vm-left h3 { font-size: 26px; font-weight: 700; color: #047857; margin-bottom: 16px; }
+        .vm-divider { height: 4px; width: 60px; background: #059669; border-radius: 4px; margin-bottom: 24px; }
+        .mission-text, .vision-text { font-size: 16px; line-height: 1.6; color: #1f2937; margin-bottom: 24px; font-weight: 500; }
+        .vm-right { flex: 1; min-width: 280px; background: #f9fafb; padding: 32px 28px; border-radius: 24px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 1px solid #eef2f6; }
+        .vm-right img { max-width: 200px; height: auto; margin-bottom: 20px; }
+        .vm-right p { color: #4b5563; font-size: 15px; line-height: 1.6; }
+
+        /* Why Choose Us - 10 items */
+        .features { background: #f9fafb; padding: 60px 0; }
+        .features-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+        .feature-card { background: white; padding: 24px 14px; border-radius: 16px; text-align: center; transition: all 0.3s; border: 1px solid #e5e7eb; }
+        .feature-card:hover { transform: translateY(-6px); box-shadow: 0 20px 25px -10px rgba(4,120,87,0.15); border-color: #059669; }
+        .feature-icon { background: #047857; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+        .feature-icon i { font-size: 26px; color: white; }
+        .feature-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #111827; }
+        .feature-description { color: #6b7280; font-size: 11px; line-height: 1.4; }
+
+        /* History Section */
+        .history { padding: 60px 0; background: white; }
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; padding: 20px 0; }
+        .timeline::before { content: ''; position: absolute; left: 50%; transform: translateX(-50%); width: 3px; height: 100%; background: #059669; }
+        .timeline-item { display: flex; justify-content: space-between; margin-bottom: 40px; position: relative; }
+        .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+        .timeline-content { width: 45%; background: #f9fafb; padding: 20px; border-radius: 16px; border: 1px solid #e5e7eb; }
+        .timeline-year { font-size: 22px; font-weight: 800; color: #047857; margin-bottom: 8px; }
+        .timeline-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+        .timeline-text { color: #6b7280; font-size: 13px; }
+        .timeline-dot { width: 14px; height: 14px; background: #059669; border-radius: 50%; position: absolute; left: 50%; transform: translateX(-50%); border: 3px solid white; box-shadow: 0 0 0 3px #059669; }
+
+        /* Map Section */
+        .map-section { padding: 60px 0; background: #f9fafb; }
+        .map-container { border-radius: 24px; overflow: hidden; box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1); }
+
+        /* Modal */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); }
+        .modal-content { background: white; margin: 10% auto; padding: 30px; border-radius: 24px; width: 90%; max-width: 650px; max-height: 80vh; overflow-y: auto; position: relative; }
+        .modal-close { position: absolute; right: 20px; top: 20px; font-size: 28px; cursor: pointer; color: #6b7280; }
+        .modal-close:hover { color: #047857; }
+        .modal-title { font-size: 26px; font-weight: 800; color: #047857; margin-bottom: 20px; }
+        .modal-body { color: #374151; line-height: 1.7; font-size: 14px; }
+        .modal-body h4 { color: #111827; margin: 20px 0 10px; font-size: 16px; }
+
+        /* CTA & Footer */
+        .cta { background: linear-gradient(145deg, #059669, #047857); padding: 60px 0; }
+        .cta-content { text-align: center; }
+        .cta-title { font-size: 36px; font-weight: 800; color: white; margin-bottom: 12px; }
+        .btn-cta-primary, .btn-cta-secondary { padding: 14px 36px; border-radius: 60px; text-decoration: none; margin: 8px; display: inline-block; font-weight: 700; }
+        .btn-cta-primary { background: white; color: #047857; }
+        .btn-cta-secondary { background: transparent; border: 2px solid white; color: white; }
+        .footer { background: #111827; padding: 50px 0 25px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 30px; margin-bottom: 40px; }
+        .footer-section-title { color: white; font-size: 16px; font-weight: 600; margin-bottom: 18px; }
+        .footer-text, .footer-link, .footer-contact-item { color: #9ca3af; font-size: 13px; }
+        .footer-links { display: flex; flex-direction: column; gap: 8px; }
+        .footer-link { text-decoration: none; }
+        .footer-link:hover { color: white; }
+        .footer-contact-item { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+        .footer-social { display: flex; gap: 10px; }
+        .footer-social-item { background: #374151; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .footer-social-item:hover { background: #047857; }
+        .footer-social-item i { color: white; font-size: 20px; }
+        .footer-bottom { border-top: 1px solid #374151; padding-top: 20px; text-align: center; color: #9ca3af; font-size: 13px; }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+            .features-grid { grid-template-columns: repeat(3, 1fr); }
+            .hero-title { font-size: 42px; }
+        }
+        @media (max-width: 900px) {
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .accreditation-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .mobile-menu { display: block; }
+            .header-content { padding: 8px 16px; }
+            .logo-text { font-size: 20px; }
+            .header-logo-img { height: 40px; }
+            .hero-content { flex-direction: column; text-align: center; }
+            .hero-title { font-size: 36px; }
+            .hero-buttons { justify-content: center; }
+            .hero { padding: 40px 0; }
+            .timeline::before { left: 20px; }
+            .timeline-item, .timeline-item:nth-child(even) { flex-direction: column; padding-left: 45px; }
+            .timeline-content { width: 100%; }
+            .timeline-dot { left: 20px; }
+            .accreditation-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+            .vm-grid { flex-direction: column; }
+            .section-title { font-size: 32px; }
+            .cta-title { font-size: 32px; }
+        }
+        @media (max-width: 600px) {
+            .features-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 32px; }
+            .hero-subtitle { font-size: 16px; }
+            .btn-primary, .btn-secondary { width: 100%; }
+            .hero-buttons { flex-direction: column; width: 100%; }
+            .accreditation-logos { gap: 20px; }
+            .logo-box img { height: 60px; }
+            .modal-content { padding: 20px; margin: 15% auto; }
+            .modal-title { font-size: 22px; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 0 16px; }
+            .logo-text { font-size: 18px; }
+            .logo-sub { font-size: 8px; }
+            .header-logo-img { height: 35px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="https://static.wixstatic.com/media/eaba1c_72261381ac69401f8e654b2b39b0cabc~mv2.png/v1/fill/w_335,h_468,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG-0705_edited.png" alt="CRFS Logo" class="header-logo-img">
+                <div style="display: flex; flex-direction: column;">
+                    <span class="logo-text">CRFS TRADING</span>
+                    <span class="logo-sub">HOME OF ORGANIC ENZYMES</span>
+                </div>
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#" class="nav-item active">Home</a>
+                <a href="#products" class="nav-item">Products</a>
+                <a href="#whyus" class="nav-item">Why Us</a>
+                <a href="#history" class="nav-item">History</a>
+                <a href="#contact" class="nav-item">Contact</a>
+            </nav>
+            <button class="mobile-menu" id="mobileMenuBtn"><i class="ti ti-menu-2"></i></button>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
+            <a href="#" class="nav-item active">Home</a>
+            <a href="#products" class="nav-item">Products</a>
+            <a href="#whyus" class="nav-item">Why Us</a>
+            <a href="#history" class="nav-item">History</a>
+            <a href="#contact" class="nav-item">Contact</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Welcome to CRFS Trading</h1>
+                    <p class="hero-subtitle">Your trusted partner in organic enzyme solutions for poultry, swine, and ruminants</p>
+                    <div class="hero-buttons">
+                        <a href="#products" class="btn-primary">View Products</a>
+                        <a href="#contact" class="btn-secondary">Contact Us</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://api.builder.io/api/v1/image/assets/TEMP/39b98e7cfe1e1fb68b7f41d7d8e636c2243c62fa?placeholderIfAbsent=true&apiKey=b0177bfe40b64798b751f6a2390e91ec" alt="Products" style="max-width:100%;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS CAROUSEL -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Products</h2>
+                <p class="section-subtitle">Discover our range of high-quality organic enzyme products</p>
+            </div>
+            <div class="swiper productSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><div class="product-card" onclick="openModal('calcimag')"><div class="product-image"><img src="https://static.wixstatic.com/media/d6c0df_3a313d10d5df48558aebef4ab021df29~mv2.png/v1/fill/w_193,h_344,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/d6c0df_3a313d10d5df48558aebef4ab021df29~mv2.png" alt="Calci Mags"></div><h3 class="product-title">Calci Mags</h3><p class="product-description">Organic minerals with Vitamin D3</p><span class="product-link">Learn More →</span></div></div>
+                    <div class="swiper-slide"><div class="product-card" onclick="openModal('aminosar')"><div class="product-image"><img src="https://static.wixstatic.com/media/d6c0df_b609e51f31584911855084f4ccb42a35~mv2.png/v1/fill/w_193,h_344,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/d6c0df_b609e51f31584911855084f4ccb42a35~mv2.png" alt="Aminosar"></div><h3 class="product-title">Aminosar</h3><p class="product-description">Organic MV + Amino Acids</p><span class="product-link">Learn More →</span></div></div>
+                    <div class="swiper-slide"><div class="product-card" onclick="openModal('karlzyme')"><div class="product-image"><img src="https://static.wixstatic.com/media/d6c0df_b609e51f31584911855084f4ccb42a35~mv2.png/v1/fill/w_193,h_344,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/d6c0df_b609e51f31584911855084f4ccb42a35~mv2.png" alt="Karlzyme"></div><h3 class="product-title">Karlzyme</h3><p class="product-description">Advanced enzyme technology</p><span class="product-link">Learn More →</span></div></div>
+                    <div class="swiper-slide"><div class="product-card" onclick="openModal('enzymeplus')"><div class="product-image"><img src="https://static.wixstatic.com/media/d6c0df_3a313d10d5df48558aebef4ab021df29~mv2.png/v1/fill/w_193,h_344,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/d6c0df_3a313d10d5df48558aebef4ab021df29~mv2.png" alt="Enzyme Plus"></div><h3 class="product-title">Enzyme Plus</h3><p class="product-description">Biological catalyst blend</p><span class="product-link">Learn More →</span></div></div>
+                </div>
+                <div class="carousel-nav">
+                    <div class="swiper-button-prev-custom" id="prevProduct"><i class="ti ti-chevron-left"></i></div>
+                    <div class="swiper-button-next-custom" id="nextProduct"><i class="ti ti-chevron-right"></i></div>
+                </div>
+                <div class="swiper-pagination-custom" id="productPagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACCREDITATION -->
+    <section class="accreditation">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" style="font-size:28px; text-transform:uppercase;">Our Products Are</h2>
+                <p class="section-subtitle" style="font-weight:800; color:#111827; font-size:22px;">LICENSED, REGISTERED AND ACCREDITED BY:</p>
+            </div>
+            <div class="accreditation-logos">
+                <div class="logo-box"><img src="https://static.wixstatic.com/media/d6c0df_62a22800b04642f9be22beed4b9a7c53~mv2.png/v1/fill/w_179,h_167,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/DTI_Logo_2019.png" alt="DTI"></div>
+                <div class="logo-box"><img src="https://static.wixstatic.com/media/d6c0df_ef7d018bd05d45a7a445f4ad8971ec29~mv2.png/v1/fill/w_270,h_253,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/d6c0df_ef7d018bd05d45a7a445f4ad8971ec29~mv2.png" alt="DA-BAI"></div>
+                <div class="logo-box"><img src="https://static.wixstatic.com/media/d6c0df_eecfbaf24acc4fc8a4c7489b15323214~mv2.png/v1/fill/w_260,h_253,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/d6c0df_eecfbaf24acc4fc8a4c7489b15323214~mv2.png" alt="DENR"></div>
+            </div>
+            <div class="accreditation-grid">
+                <div class="accreditation-card"><h4>DEPARTMENT OF TRADE AND INDUSTRY</h4><p>ACCREDITED AND REGISTERED SINCE 2017</p></div>
+                <div class="accreditation-card"><h4>DEPARTMENT OF AGRICULTURE - BAI</h4><p>LICENSED, ACCREDITED AND REGISTERED SINCE 2021</p></div>
+                <div class="accreditation-card"><h4>DEPARTMENT OF ENVIRONMENT AND NATURAL RESOURCES</h4><p>LICENSED, ACCREDITED AND REGISTERED SINCE 2021</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISION & MISSION -->
+    <section class="vision-mission-section">
+        <div class="container">
+            <div class="vm-grid">
+                <div class="vm-left">
+                    <h3>OUR VISION & MISSION</h3>
+                    <div class="vm-divider"></div>
+                    <div class="mission-text"><strong>Our Mission</strong> is to become the national leading market of organic provider for poultry, swine and ruminants in veterinary industry.</div>
+                    <div class="vision-text"><strong>Our Vision</strong> is to improve the rural livelihood for the poultry, swine and ruminants in veterinary business and to promote the sustainable development of the economy.</div>
+                </div>
+                <div class="vm-right">
+                    <img src="https://static.wixstatic.com/media/eaba1c_72261381ac69401f8e654b2b39b0cabc~mv2.png/v1/fill/w_335,h_468,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG-0705_edited.png" alt="CRFS Trading Logo">
+                    <p>Driven by integrity and innovation, we strive to elevate the standards of organic animal health and nutrition across the nation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US - 10 ITEMS -->
+    <section class="features" id="whyus">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose CRFS Trading</h2>
+                <p class="section-subtitle">Committed to veterinary excellence and organic animal nutrition</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card"><div class="feature-icon"><i class="ti ti-certificate"></i></div><h3 class="feature-title">FDA Registered</h3><p class="feature-description">Strict safety standards</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="ti ti-leaf"></i></div><h3 class="feature-title">100% Organic</h3><p class="feature-description">Pure natural ingredients</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="ti ti-stethoscope"></i></div><h3 class="feature-title">Vet Approved</h3><p class="feature-description">Expert formulated</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="ti ti-bone"></i></div><h3 class="feature-title">Bone Health</h3><p class="feature-description">Calcium & minerals</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="ti ti-egg"></i></div><h3 class="feature-title">Egg Quality</h3><p class="feature-description">Improves eggshell</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="ti ti-growth"></i></div><h3 class="feature-title">Growth Boost</h3><p class="feature-description">Early weight gain</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="ti ti-heart"></i></div><h3 class="feature-title">Livability</h3><p class="feature-description">Reduces mortality</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="ti ti-droplet"></i></div><h3 class="feature-title">Feed Efficiency</h3><p class="feature-description">Better absorption</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="ti ti-flask"></i></div><h3 class="feature-title">Enzyme Rich</h3><p class="feature-description">Metabolic catalyst</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="ti ti-shield"></i></div><h3 class="feature-title">Immunity</h3><p class="feature-description">Supports immune system</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTORY SECTION -->
+    <section class="history" id="history">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our History</h2>
+                <p class="section-subtitle">A legacy of organic excellence in veterinary care</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-year">2017</div><div class="timeline-title">Company Founded</div><div class="timeline-text">CRFS Trading established with DTI accreditation.</div></div></div>
+                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-year">2019</div><div class="timeline-title">Product Line Expansion</div><div class="timeline-text">Launched Calci Mags and Aminosar.</div></div></div>
+                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-year">2021</div><div class="timeline-title">DA-BAI Accreditation</div><div class="timeline-text">Full licensing from Bureau of Animal Industry.</div></div></div>
+                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-year">2024</div><div class="timeline-title">National Recognition</div><div class="timeline-text">Leading provider of organic veterinary products.</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP SECTION -->
+    <section class="map-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Visit Us</h2>
+                <p class="section-subtitle">San Vicente, Santa Maria, Bulacan</p>
+            </div>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3857.988123456789!2d120.954321!3d14.823456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397ad123456789a%3A0x123456789abcdef!2sSan%20Vicente%2C%20Santa%20Maria%2C%20Bulacan!5e0!3m2!1sen!2sph!4v1700000000000!5m2!1sen!2sph" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contact">
+        <div class="container"><div class="cta-content"><h2 class="cta-title">Ready to Get Started?</h2><p class="cta-subtitle" style="color:rgba(255,255,255,0.9); margin-bottom:30px;">Contact us today for organic enzyme solutions</p><div><a href="#" class="btn-cta-primary">Contact Us</a><a href="#products" class="btn-cta-secondary">View Products</a></div></div></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div><h4 class="footer-section-title">About CRFS Trading</h4><p class="footer-text">Leading provider of organic enzyme solutions for poultry, swine, and ruminants.</p></div>
+                <div><h4 class="footer-section-title">Quick Links</h4><div class="footer-links"><a href="#" class="footer-link">Home</a><a href="#products" class="footer-link">Products</a><a href="#whyus" class="footer-link">Why Us</a><a href="#history" class="footer-link">History</a></div></div>
+                <div><h4 class="footer-section-title">Contact Info</h4><div class="footer-contact"><div class="footer-contact-item"><i class="ti ti-phone"></i> +63 912 345 6789</div><div class="footer-contact-item"><i class="ti ti-mail"></i> info@crfstrading.com</div><div class="footer-contact-item"><i class="ti ti-map-pin"></i> San Vicente, Santa Maria, Bulacan</div></div></div>
+                <div><h4 class="footer-section-title">Follow Us</h4><div class="footer-social"><div class="footer-social-item"><i class="ti ti-brand-facebook"></i></div><div class="footer-social-item"><i class="ti ti-brand-instagram"></i></div><div class="footer-social-item"><i class="ti ti-brand-twitter"></i></div></div></div>
+            </div>
+            <div class="footer-bottom"><p>© 2024 CRFS Trading. All rights reserved. Home of Organic Enzymes.</p></div>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        const productData = {
+            calcimag: `<h3 class="modal-title">CALCIMAG'S</h3><div class="modal-body"><h4>ORGANIC MINERALS: CALCIUM, MAGNESIUM, PHOSPHORUS, POTASSIUM, SODIUM, IRON, ZINC & VITAMIN D3</h4><p><strong>MAGNESIUM</strong> - Present in body skeleton and co-factor in enzyme reactions.</p><p><strong>CALCIUM AND PHOSPHORUS</strong> - Required for performance, growth, milk production.</p><p><strong>VITAMIN D3</strong> - Helps metabolize calcium & phosphorus.</p><h4>BENEFITS</h4><ul><li>Improves bone & muscle development</li><li>Maintains strong bone tissue</li><li>Improves egg shell formation</li><li>Enhances energy utilization</li><li>Helps sodium control water balance</li></ul></div>`,
+            aminosar: `<h3 class="modal-title">AMINOSAR'S</h3><div class="modal-body"><h4>CONTENTS</h4><ul><li>Moringa/Marathus Extract</li><li>Fermented Medicinal Plants</li><li>Humic Acid/UGF</li><li>Carter Solution</li></ul><h4>BENEFITS</h4><ul><li>Building blocks of protein for growth</li><li>Enhances egg production & quality</li><li>Source of minerals & dietary fibers</li><li>Improves feed intake & digestion</li><li>Reduces mortality rate</li><li>Improves fertility & hatchability</li></ul><p><em>FOR VETERINARY USE ONLY</em></p></div>`,
+            karlzyme: `<h3 class="modal-title">KARLZYME</h3><div class="modal-body"><h4>WHAT IS ENZYME?</h4><p>Enzymes are proteins that speed up metabolism. They are biological catalysts specific to chemical reactions.</p><h4>BENEFITS</h4><ul><li>Advanced enzyme technology</li><li>Improves feed conversion</li><li>Enhances nutrient digestibility</li><li>Reduces anti-nutritional factors</li><li>Supports gut health</li></ul></div>`,
+            enzymeplus: `<h3 class="modal-title">ENZYME PLUS</h3><div class="modal-body"><h4>BIOLOGICAL CATALYST</h4><p>Comprehensive enzyme blend for metabolic reactions.</p><h4>BENEFITS</h4><ul><li>Speeds up chemical reactions</li><li>Breaks down complex nutrients</li><li>Reduces feed costs</li><li>Supports animal health</li></ul><p><em>FOR VETERINARY USE ONLY</em></p></div>`
+        };
+
+        function openModal(p) { document.getElementById('modalContent').innerHTML = productData[p]; document.getElementById('productModal').style.display = 'block'; }
+        function closeModal() { document.getElementById('productModal').style.display = 'none'; }
+        window.onclick = function(e) { if (e.target == document.getElementById('productModal')) closeModal(); }
+
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        mobileBtn.addEventListener('click', () => { mobileNav.classList.toggle('active'); });
+
+        document.querySelectorAll('.mobile-nav .nav-item').forEach(link => {
+            link.addEventListener('click', function() {
+                mobileNav.classList.remove('active');
+                document.querySelectorAll('.nav-item').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        const swiper = new Swiper('.productSwiper', { slidesPerView: 1, spaceBetween: 16, loop: true, autoplay: { delay: 4000 }, pagination: { el: '#productPagination', clickable: true }, breakpoints: { 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } } });
+        document.getElementById('prevProduct').addEventListener('click', () => swiper.slidePrev());
+        document.getElementById('nextProduct').addEventListener('click', () => swiper.slideNext());
+
+        document.querySelectorAll('.nav-menu .nav-item, .mobile-nav .nav-item').forEach(link => {
+            link.addEventListener('click', function(e) {
+                document.querySelectorAll('.nav-item').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                const target = this.getAttribute('href');
+                if (target && target !== '#') {
+                    e.preventDefault();
+                    document.querySelector(target).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
